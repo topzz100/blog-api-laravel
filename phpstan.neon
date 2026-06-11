@@ -1,0 +1,18 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+        - tests
+        - routes
+        - database
+
+    level: 5
+
+    inferPrivatePropertyTypeFromConstructor: true
+
+    ignoreErrors:
+        - 
+            message: '#Call to an undefined method PHPUnit\\Framework\\TestCase::#'
+            path: tests/*
