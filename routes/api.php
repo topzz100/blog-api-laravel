@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,6 +17,18 @@ Route::prefix('v1')->group(function () {
             Route::get('', [UserController::class, 'user']);
             Route::post('/logout', [UserController::class, 'logout']);
             Route::delete('/delete', [UserController::class, 'destroy']);
+        });
+    });
+
+    Route::prefix('categories')->group(function () {
+
+        Route::get('/', [CategoryController::class, 'index']);
+        Route::get('/{id}', [CategoryController::class, 'show']);
+
+        Route::middleware('auth:sanctum')->group(function () {
+            Route::post('/', [CategoryController::class, 'store']);
+            Route::put('/{id}', [CategoryController::class, 'update']);
+            Route::delete('/{id}', [CategoryController::class, 'destroy']);
         });
     });
 });
