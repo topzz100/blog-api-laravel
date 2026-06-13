@@ -66,7 +66,7 @@ class PostController extends Controller
         $this->postService->deletePost(Post::findOrFail($id));
 
         return response()->json([
-            'message' => 'post deleted successfully',
+            'message' => 'Post deleted successfully',
         ]);
     }
 }

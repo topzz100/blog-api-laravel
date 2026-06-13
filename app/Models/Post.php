@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 /**
- * @property-read \App\Models\Category|null $category
+ * @property-read Category|null $category
  */
 class Post extends Model
 {
