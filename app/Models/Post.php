@@ -7,41 +7,45 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
+/**
+ * @property-read \App\Models\Category|null $category
+ */
 class Post extends Model
 {
-    use HasUuids, HasFactory;
+    use HasFactory, HasUuids;
+
     //
-    protected $fillable=[
+    protected $fillable = [
         'user_id',
         'category_id',
         'title',
         'body',
         'image',
-        'status',
-        'published_at',
+
     ];
-      protected static function booted()
+
+    protected static function booted()
     {
-        static::creating(function ($category) {
-            $category->slug = self::generateUniqueSlug($category->name);
+        static::creating(function ($post) {
+            $post->slug = self::generateUniqueSlug($post->title);
         });
 
-        static::updating(function ($category) {
-            if ($category->isDirty('name')) {
-                $category->slug = self::generateUniqueSlug($category->name);
+        static::updating(function ($post) {
+            if ($post->isDirty('title')) {
+                $post->slug = self::generateUniqueSlug($post->title);
             }
         });
     }
 
-    protected static function generateUniqueSlug($name)
+    protected static function generateUniqueSlug($title)
     {
-        $slug = Str::slug($name);
+        $slug = Str::slug($title);
         $count = self::where('slug', 'LIKE', "{$slug}%")->count();
 
         return $count ? "{$slug}-{$count}" : $slug;
     }
 
-        public function user()
+    public function user()
     {
         return $this->belongsTo(User::class);
     }
@@ -50,6 +54,4 @@ class Post extends Model
     {
         return $this->belongsTo(Category::class);
     }
-
-
 }

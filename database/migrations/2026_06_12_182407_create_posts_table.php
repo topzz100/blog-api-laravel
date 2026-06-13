@@ -10,25 +10,25 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-        //   $table->uuid('id')->primary();
-        //     $table->foreignUuid('user_id')->constrained()->cascadeOnDelete();
-        //     $table->foreignUuid('category_id')->constrained()->cascadeOnDelete();
-        //     $table->string('title');
-        //     $table->string('slug')->unique();
-        //     $table->text('body');
-        //     $table->string('status')->default('draft'); // draft, published
-        //     $table->timestamp('published_at')->nullable();
-        //     $table->timestamps();
+    //   $table->uuid('id')->primary();
+    //     $table->foreignUuid('user_id')->constrained()->cascadeOnDelete();
+    //     $table->foreignUuid('category_id')->constrained()->cascadeOnDelete();
+    //     $table->string('title');
+    //     $table->string('slug')->unique();
+    //     $table->text('body');
+    //     $table->string('status')->default('draft'); // draft, published
+    //     $table->timestamp('published_at')->nullable();
+    //     $table->timestamps();
     {
         Schema::create('posts', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignUuid('category_id')->nullable()->constrained()->nullOnDelete();
             $table->string('title');
             $table->string('slug')->unique();
             $table->text('body');
             $table->string('image')->nullable();
-            $table->string('status')->default('draft'); // draft, published
+
             $table->timestamps();
         });
     }

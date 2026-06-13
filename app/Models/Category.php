@@ -9,7 +9,8 @@ use Illuminate\Support\Str;
 
 class Category extends Model
 {
-    use HasUuids, HasFactory;
+    use HasFactory, HasUuids;
+
     //
     protected $fillable = [
         'name',
@@ -35,5 +36,10 @@ class Category extends Model
         $count = self::where('slug', 'LIKE', "{$slug}%")->count();
 
         return $count ? "{$slug}-{$count}" : $slug;
+    }
+
+    public function posts()
+    {
+        return $this->hasMany(Post::class);
     }
 }

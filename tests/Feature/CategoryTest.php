@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\User;
 use App\Models\Category;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 
@@ -10,7 +10,8 @@ uses(RefreshDatabase::class);
 function actingUser()
 {
     $user = User::factory()->create();
-    //return test()->actingAs($user, 'sanctum');
+
+    // return test()->actingAs($user, 'sanctum');
     return Sanctum::actingAs($user);
 }
 
@@ -103,7 +104,7 @@ it('cannot create a category when unauthenticated', function () {
 });
 
 it('cannot create a category with missing name', function () {
-       $user = User::factory()->create();
+    $user = User::factory()->create();
 
     Sanctum::actingAs($user, ['*']);
     $response = $this->postJson('/api/v1/categories', [
@@ -164,7 +165,6 @@ it('returns 404 when updating a non-existent category', function () {
 it('can delete a category when authenticated', function () {
     $user = User::factory()->create();
     $category = Category::factory()->create();
-
 
     Sanctum::actingAs($user, ['*']);
     $response = $this->deleteJson("/api/v1/categories/{$category->id}");
